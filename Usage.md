@@ -52,7 +52,8 @@ Raspberry Pi usually comes with the DejaVu font already installed, but in case i
 We can also display some stats about your Pi such as the IP address, resource usage, and even the CPU Temperature. Start by saving the code below as stats.py in your home directory on your Raspberry Pi.
 
 ## 1.14 Pi TFT
-[https://github.com/IOT-MCU/Mini-PiTFT-for-Raspberry-Pi/blob/master/code/Pi%20TFT1.14%20inch%20v1.0%20stats.py](Pi TFT1.14 inch v1.0 stats.py)
+
+[Pi TFT1.14 inch v1.0 stats.py](https://github.com/IOT-MCU/Mini-PiTFT-for-Raspberry-Pi/blob/master/code/Pi%20TFT1.14%20inch%20v1.0%20stats.py)
 
 Go ahead and run the script by typing:
 
