@@ -51,104 +51,105 @@ Raspberry Pi usually comes with the DejaVu font already installed, but in case i
 We can also display some stats about your Pi such as the IP address, resource usage, and even the CPU Temperature. Start by saving the code below as stats.py in your home directory on your Raspberry Pi.
 
 ## 1.14 Pi TFT
-`# -*- coding: utf-8 -*-`
+_# -*- coding: utf-8 -*-_
 
-`import time`
-`import subprocess`
-`import digitalio`
-`import board`
-`from PIL import Image, ImageDraw, ImageFont`
-`import adafruit_rgb_display.st7789 as st7789`
-
-
-`# Configuration for CS and DC pins (these are FeatherWing defaults on M0/M4):`
-`cs_pin = digitalio.DigitalInOut(board.CE0)`
-`dc_pin = digitalio.DigitalInOut(board.D25)`
-`reset_pin = None`
-
-`# Config for display baudrate (default max is 24mhz):`
-`BAUDRATE = 64000000`
-
-`# Setup SPI bus using hardware SPI:`
-`spi = board.SPI()`
-
-`# Create the ST7789 display:`
-`disp = st7789.ST7789(`
-    `spi,`
-    `cs=cs_pin,`
-    `dc=dc_pin,`
-    `rst=reset_pin,`
-    `baudrate=BAUDRATE,`
-    `width=135,`
-    `height=240,`
-    `x_offset=53,`
-    `y_offset=40,`
-`)`
-
-`# Create blank image for drawing.`
-`# Make sure to create image with mode 'RGB' for full color.`
-`height = disp.width  # we swap height/width to rotate it to landscape!`
-`width = disp.height`
-`image = Image.new("RGB", (width, height))`
-`rotation = 90`
-
-`# Get drawing object to draw on image.`
-`draw = ImageDraw.Draw(image)`
-
-`# Draw a black filled box to clear the image.`
-`draw.rectangle((0, 0, width, height), outline=0, fill=(0, 0, 0))`
-`disp.image(image, rotation)`
-`# Draw some shapes.`
-`# First define some constants to allow easy resizing of shapes.`
-`padding = -2`
-`top = padding`
-`bottom = height - padding`
-`# Move left to right keeping track of the current x position for drawing shapes.`
-`x = 0`
+_import time_
+_import subprocess_
+_import digitalio_
+_import board_
+_from PIL import Image, ImageDraw, ImageFont_
+_import adafruit_rgb_display.st7789 as st7789_
 
 
-`# Alternatively load a TTF font.  Make sure the .ttf font file is in the`
-`# same directory as the python script!`
-`# Some other nice fonts to try: http://www.dafont.com/bitmap.php`
-`font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 24)`
+_# Configuration for CS and DC pins (these are FeatherWing defaults on M0/M4):_
+_cs_pin = digitalio.DigitalInOut(board.CE0)_
+_dc_pin = digitalio.DigitalInOut(board.D25)_
+_reset_pin = None_
 
-`# Turn on the backlight`
-`backlight = digitalio.DigitalInOut(board.D22)`
-`backlight.switch_to_output()`
-`backlight.value = True`
+_# Config for display baudrate (default max is 24mhz):_
+_BAUDRATE = 64000000_
 
-`while True:`
-    `# Draw a black filled box to clear the image.`
-    `draw.rectangle((0, 0, width, height), outline=0, fill=0)`
+_# Setup SPI bus using hardware SPI:_
+_spi = board.SPI()_
 
-    `# Shell scripts for system monitoring from here:`
-    `# https://unix.stackexchange.com/questions/119126/command-to-display-memory-usage-disk-usage-and-cpu-load`
-    `cmd = "hostname -I | cut -d' ' -f1"`
-    `IP = "IP: " + subprocess.check_output(cmd, shell=True).decode("utf-8")`
-    `cmd = "top -bn1 | grep load | awk '{printf \"CPU Load: %.2f\", $(NF-2)}'"`
-    `CPU = subprocess.check_output(cmd, shell=True).decode("utf-8")`
-    `cmd = "free -m | awk 'NR==2{printf \"Mem: %s/%s MB  %.2f%%\", ,,*100/ }'"`
-    `MemUsage = subprocess.check_output(cmd, shell=True).decode("utf-8")`
-    `cmd = 'df -h | awk \'$NF=="/"{printf "Disk: %d/%d GB  %s", ,,}\''`
-    `Disk = subprocess.check_output(cmd, shell=True).decode("utf-8")`
-    `cmd = "cat /sys/class/thermal/thermal_zone0/temp |  awk '{printf \"CPU Temp: %.1f C\", $(NF-0) / 1000}'"  # pylint: disable=line-too-long`
-    `Temp = subprocess.check_output(cmd, shell=True).decode("utf-8")`
+_# Create the ST7789 display:_
+_disp = st7789.ST7789(_
+    _spi,_
+    _cs=cs_pin,_
+    _dc=dc_pin,_
+    _rst=reset_pin,_
+    _baudrate=BAUDRATE,_
+    _width=135,_
+    _height=240,_
+    _x_offset=53,_
+    _y_offset=40,_
+_)_
 
-    `# Write four lines of text.`
-    `y = top`
-    `draw.text((x, y), IP, font=font, fill="#FFFFFF")`
-    `y += font.getsize(IP)[1]`
-    `draw.text((x, y), CPU, font=font, fill="#FFFF00")`
-    `y += font.getsize(CPU)[1]`
-    `draw.text((x, y), MemUsage, font=font, fill="#00FF00")`
-    `y += font.getsize(MemUsage)[1]`
-    `draw.text((x, y), Disk, font=font, fill="#0000FF")`
-    `y += font.getsize(Disk)[1]`
-    `draw.text((x, y), Temp, font=font, fill="#FF00FF")`
+_# Create blank image for drawing._
+_# Make sure to create image with mode 'RGB' for full color._
+_height = disp.width  # we swap height/width to rotate it to landscape!_
+_width = disp.height_
+_image = Image.new("RGB", (width, height))_
+_rotation = 90_
 
-    `# Display image.`
-    `disp.image(image, rotation)`
-    `time.sleep(0.1)`
+_# Get drawing object to draw on image._
+_draw = ImageDraw.Draw(image)_
+
+_# Draw a black filled box to clear the image._
+_draw.rectangle((0, 0, width, height), outline=0, fill=(0, 0, 0))_
+_disp.image(image, rotation)_
+_# Draw some shapes._
+_# First define some constants to allow easy resizing of shapes._
+_padding = -2_
+_top = padding_
+_bottom = height - padding_
+_# Move left to right keeping track of the current x position for drawing shapes._
+_x = 0_
+
+
+_# Alternatively load a TTF font.  Make sure the .ttf font file is in the_
+_# same directory as the python script!_
+_# Some other nice fonts to try: http://www.dafont.com/bitmap.php_
+_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 24)_
+
+_# Turn on the backlight_
+_backlight = digitalio.DigitalInOut(board.D22)_
+_backlight.switch_to_output()_
+_backlight.value = True_
+
+_while True:_
+    _# Draw a black filled box to clear the image._
+    _draw.rectangle((0, 0, width, height), outline=0, fill=0)_
+
+    _# Shell scripts for system monitoring from here:_
+    _# https://unix.stackexchange.com/questions/119126/command-to-display-memory-usage-disk-usage-and-cpu-load_
+    _cmd = "hostname -I | cut -d' ' -f1"_
+    _IP = "IP: " + subprocess.check_output(cmd, shell=True).decode("utf-8")_
+    _cmd = "top -bn1 | grep load | awk '{printf \"CPU Load: %.2f\", $(NF-2)}'"_
+    _CPU = subprocess.check_output(cmd, shell=True).decode("utf-8")_
+    _cmd = "free -m | awk 'NR==2{printf \"Mem: %s/%s MB  %.2f%%\", ,,*100/ }'"_
+    _MemUsage = subprocess.check_output(cmd, shell=True).decode("utf-8")_
+    _cmd = 'df -h | awk \'$NF=="/"{printf "Disk: %d/%d GB  %s", ,,}\''_
+    _Disk = subprocess.check_output(cmd, shell=True).decode("utf-8")_
+    _cmd = "cat /sys/class/thermal/thermal_zone0/temp |  awk '{printf \"CPU Temp: %.1f C\", $(NF-0) / 1000}'"  # pylint: disable=line-too-long_
+    _Temp = subprocess.check_output(cmd, shell=True).decode("utf-8")_
+
+    _# Write four lines of text._
+    _y = top_
+    _draw.text((x, y), IP, font=font, fill="#FFFFFF")_
+    _y += font.getsize(IP)[1]_
+    _draw.text((x, y), CPU, font=font, fill="#FFFF00")_
+    _y += font.getsize(CPU)[1]_
+    _draw.text((x, y), MemUsage, font=font, fill="#00FF00")_
+    _y += font.getsize(MemUsage)[1]_
+    _draw.text((x, y), Disk, font=font, fill="#0000FF")_
+    _y += font.getsize(Disk)[1]_
+    _draw.text((x, y), Temp, font=font, fill="#FF00FF")_
+
+    _# Display image._
+    _disp.image(image, rotation)_
+    _time.sleep(0.1)_
+
 
 Go ahead and run the script by typing:
 
