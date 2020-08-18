@@ -1,5 +1,6 @@
 Welcome to the Mini-PiTFT-for-Raspberry-Pi wiki!
 # 1.Hardware install
+![](https://github.com/IOT-MCU/Mini-PiTFT-for-Raspberry-Pi/blob/master/picture/Pi%20TFT1.14%20inch%20v1.0.jpg)
 # 2.Python Installation of RGB Display Library
 Once that's done, from your command line run the following commands:
 
