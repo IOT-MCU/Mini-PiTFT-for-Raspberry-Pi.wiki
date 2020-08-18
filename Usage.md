@@ -50,5 +50,5 @@ Go ahead and run the script by typing:
 `python3 Pi TFT 1.3 inch v1.0 stats.py`
 
 It should display some system information.
-![](https://github.com/IOT-MCU/Mini-PiTFT-for-Raspberry-Pi/blob/master/picture/Pi%20TFT%201.3%20inch%20v1.0_4.jpg)
+![](https://github.com/IOT-MCU/Mini-PiTFT-for-Raspberry-Pi/blob/master/picture/Pi%20TFT%201.3%20inch%20v1.0%20_1.jpg)
 
